@@ -1,0 +1,35 @@
+export type Milestone = { title: string; description: string; skills: string[]; project: string; resource: string; url: string };
+export type Career = { id: string; title: string; category: string; description: string; duration: string; skills: string[]; milestones: Milestone[] };
+const step = (title: string, description: string, skills: string[], project: string, resource: string, url: string): Milestone => ({title, description, skills, project, resource, url});
+export const careers: Career[] = [
+ {id:"frontend",title:"Frontend Developer",category:"Engineering",description:"Build accessible, responsive web experiences that people love to use.",duration:"12–16 weeks",skills:["HTML & CSS","JavaScript","React"],milestones:[
+ step("Web foundations","Learn semantic HTML, modern CSS and responsive layout.",["HTML","CSS","Flexbox","Grid"],"Build a responsive personal portfolio.","MDN Web Docs","https://developer.mozilla.org/en-US/docs/Learn_web_development"),
+ step("JavaScript essentials","Practice DOM manipulation, events, asynchronous code and APIs.",["JavaScript","Fetch","DOM"],"Build a weather or task-tracking app.","JavaScript Guide","https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"),
+ step("React & TypeScript","Learn components, state, hooks and typed props.",["React","TypeScript"],"Create a multi-page interactive dashboard.","React Learn","https://react.dev/learn"),
+ step("Ship a portfolio project","Polish accessibility, testing, Git workflow and deployment.",["Git","Accessibility","Deployment"],"Deploy your app and write a clear README.","Next.js Learn","https://nextjs.org/learn")]},
+ {id:"ai",title:"AI / ML Engineer",category:"Data & AI",description:"Design intelligent systems that learn from data and solve meaningful problems.",duration:"16–24 weeks",skills:["Python","ML","Model evaluation"],milestones:[
+ step("Python & mathematics","Strengthen Python, linear algebra, probability and statistics.",["Python","NumPy","Statistics"],"Analyze a public dataset in a notebook.","Python Tutorial","https://docs.python.org/3/tutorial/"),
+ step("Data preparation","Learn missing values, feature engineering, visualization and splitting.",["Pandas","Matplotlib","Preprocessing"],"Create a documented exploratory data analysis.","Pandas tutorials","https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"),
+ step("Machine learning","Train and evaluate regression, classification and clustering models.",["Scikit-learn","Metrics","Cross-validation"],"Compare classifiers on a real dataset.","Scikit-learn guide","https://scikit-learn.org/stable/user_guide.html"),
+ step("Deploy an ML project","Build an inference interface and document limitations and model results.",["FastAPI","Model serving","Git"],"Publish a prediction app with a model card.","FastAPI tutorial","https://fastapi.tiangolo.com/tutorial/")]},
+ {id:"data",title:"Data Analyst",category:"Data & AI",description:"Translate complex information into clear, evidence-led decisions.",duration:"10–14 weeks",skills:["SQL","Python","Visualization"],milestones:[
+ step("Spreadsheet & SQL foundations","Clean data, aggregate values and write SQL queries.",["Excel","SQL"],"Answer business questions with a dataset.","SQLBolt","https://sqlbolt.com/"),
+ step("Python for analysis","Transform, join and summarize datasets with Python.",["Pandas","NumPy"],"Explore a sales dataset.","Pandas tutorials","https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"),
+ step("Visual storytelling","Design readable charts and communicate insights.",["Charts","Dashboards"],"Create an interactive analysis dashboard.","Tableau learning","https://www.tableau.com/learn/training"),
+ step("Build a case study","Frame a question, validate your findings and present recommendations.",["Communication","Portfolio"],"Publish a complete case study.","Kaggle Learn","https://www.kaggle.com/learn")]},
+ {id:"backend",title:"Backend Developer",category:"Engineering",description:"Develop reliable APIs, data models and server-side systems.",duration:"14–20 weeks",skills:["Node.js","SQL","REST APIs"],milestones:[
+ step("Programming & Git","Practice programming fundamentals and version control.",["JavaScript","Git"],"Build a command-line utility.","Node.js Learn","https://nodejs.org/en/learn"),
+ step("APIs & databases","Design REST endpoints, schemas and validation.",["HTTP","SQL","REST"],"Create a CRUD API and database.","PostgreSQL tutorial","https://www.postgresql.org/docs/current/tutorial.html"),
+ step("Reliable applications","Learn authentication concepts, error handling and testing.",["Testing","Security","Logging"],"Add tests and input validation to your API.","OWASP Top 10","https://owasp.org/www-project-top-ten/"),
+ step("Deploy & document","Package and deploy a service with environment configuration.",["Docker","Deployment"],"Publish an API with usage documentation.","Docker Get Started","https://docs.docker.com/get-started/")]},
+ {id:"design",title:"Product Designer",category:"Design",description:"Create thoughtful digital products through research, design and iteration.",duration:"10–16 weeks",skills:["UX research","Figma","Prototyping"],milestones:[
+ step("Design foundations","Study typography, hierarchy, layout and accessibility.",["Typography","Layout","Accessibility"],"Redesign an everyday interface.","Material Design","https://m3.material.io/"),
+ step("User research","Learn interviews, problem framing and journey mapping.",["Research","User journeys"],"Interview users about a real problem.","Nielsen Norman Group","https://www.nngroup.com/articles/"),
+ step("Prototyping","Create wireframes, reusable components and interactive prototypes.",["Figma","Prototyping"],"Prototype a mobile or web product.","Figma Learn","https://help.figma.com/"),
+ step("Test & present","Usability test, iterate and explain design decisions.",["Usability","Case studies"],"Publish a product design case study.","Design Council","https://www.designcouncil.org.uk/")]},
+ {id:"cloud",title:"Cloud Engineer",category:"Engineering",description:"Build dependable infrastructure and automate software delivery.",duration:"14–20 weeks",skills:["Linux","Cloud","Docker"],milestones:[
+ step("Linux & networking","Learn the terminal, permissions, DNS and HTTP.",["Linux","Networking"],"Set up a local development server.","Linux Foundation Training","https://training.linuxfoundation.org/"),
+ step("Cloud fundamentals","Understand compute, storage, networking and access control.",["Cloud","IAM","Networking"],"Design a small cloud architecture.","AWS Skill Builder","https://skillbuilder.aws/"),
+ step("Containers & automation","Containerize services and learn repeatable deployments.",["Docker","CI/CD"],"Build a CI workflow for a sample app.","Docker Get Started","https://docs.docker.com/get-started/"),
+ step("Operate a service","Learn logs, monitoring, backups and cost awareness.",["Monitoring","Reliability"],"Document a deployment and recovery plan.","AWS Well-Architected","https://aws.amazon.com/architecture/well-architected/")]}
+];

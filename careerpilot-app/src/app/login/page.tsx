@@ -1,68 +1,10 @@
 "use client";
-
-import { useState } from "react";
-import Navbar from "@/components/Navbar";
-
-export default function Login() {
-  const [message, setMessage] = useState("");
-
-  return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <Navbar />
-
-      <div className="flex justify-center px-6 py-20">
-
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setMessage("Form validated successfully! Authentication is not connected yet.");
-          }}
-          className="bg-slate-900 p-8 rounded-2xl w-full max-w-md"
-        >
-
-          <h1 className="text-3xl font-bold mb-2">
-            Welcome Back
-          </h1>
-
-          <p className="text-gray-400 mb-8">
-            Continue your career journey.
-          </p>
-
-          <label htmlFor="email">Email Address</label>
-
-          <input
-            id="email"
-            type="email"
-            required
-            placeholder="Enter your email"
-            className="w-full bg-slate-800 p-3 rounded-lg mt-2 mb-5"
-          />
-
-          <label htmlFor="password">Password</label>
-
-          <input
-            id="password"
-            type="password"
-            required
-            minLength={6}
-            placeholder="Enter your password"
-            className="w-full bg-slate-800 p-3 rounded-lg mt-2 mb-6"
-          />
-
-          <button
-            type="submit"
-            className="w-full bg-indigo-600 p-3 rounded-lg"
-          >
-            Sign In
-          </button>
-
-          {message && (
-            <p className="text-green-400 mt-4">{message}</p>
-          )}
-
-        </form>
-
-      </div>
-    </main>
-  );
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { Arrow } from "../../components/careerpilot/Shell";
+export default function Login(){
+ const router=useRouter();const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [show,setShow]=useState(false);const [errors,setErrors]=useState<{email?:string;password?:string}>({});
+ function handleSubmit(e:FormEvent<HTMLFormElement>){e.preventDefault();const next:typeof errors={};if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))next.email="Enter a valid email address.";if(password.length<8)next.password="Enter at least 8 characters.";setErrors(next);if(Object.keys(next).length)return;try{sessionStorage.setItem("careerpilot-demo-name",email.trim().split("@")[0].replace(/[._-]+/g," "));}catch{}router.push("/dashboard");}
+ return <section className="cp-container cp-login"><div className="cp-login-image"><div><span className="cp-eyebrow">CAREERPILOT</span><h2>Clarity today.<br/>Confidence tomorrow.</h2><p>Take the next step towards a career you care about.</p></div></div><div className="cp-login-content"><div className="cp-login-form"><span className="cp-eyebrow">YOUR WORKSPACE</span><h1>Welcome back.</h1><p>Sign in to try the CareerPilot experience.</p><form noValidate onSubmit={handleSubmit}><label htmlFor="email">Email address</label><input id="email" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email?"email-error":undefined}/>{errors.email&&<span id="email-error" role="alert" className="cp-error">{errors.email}</span>}<label htmlFor="password">Password</label><div className="cp-password"><input id="password" type={show?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Minimum 8 characters" autoComplete="current-password" aria-invalid={!!errors.password} aria-describedby={errors.password?"password-error":undefined}/><button type="button" aria-label={show?"Hide password":"Show password"} onClick={()=>setShow(!show)}>{show?"Hide":"Show"}</button></div>{errors.password&&<span id="password-error" role="alert" className="cp-error">{errors.password}</span>}<button className="cp-btn" type="submit">Continue to workspace <Arrow/></button></form><p className="cp-demo-note">Demo only: use any sample email and a password of at least 8 characters. No password is stored or sent.</p><Link href="/dashboard" className="cp-secondary">Continue without signing in <Arrow/></Link></div></div></section>
 }

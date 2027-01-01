@@ -1,48 +1,15 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Card from "@/components/Card";
-import Footer from "@/components/Footer";
-
-export default function Home() {
-  return (
-    <main className="min-h-screen bg-slate-950 text-white">
-
-      <Navbar />
-
-      <Hero />
-
-      <section className="max-w-6xl mx-auto px-6 pb-20">
-
-        <h2 className="text-3xl font-bold text-center mb-10">
-          How CareerPilot Helps You
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-          <Card
-            icon="🎯"
-            title="Career Discovery"
-            description="Explore career paths based on your interests and goals."
-          />
-
-          <Card
-            icon="📊"
-            title="Skill Assessment"
-            description="Identify your strengths and areas for improvement."
-          />
-
-          <Card
-            icon="🚀"
-            title="Personalized Roadmap"
-            description="Build a structured learning plan for your dream career."
-          />
-
-        </div>
-
-      </section>
-
-      <Footer />
-
-    </main>
-  );
+import Link from "next/link";
+import { Arrow } from "../components/careerpilot/Shell";
+import { careers } from "../lib/careerpilot";
+export default function Home(){
+ return <>
+ <section className="cp-container cp-hero">
+  <div className="cp-hero-copy"><div className="cp-eyebrow"><span className="cp-dot"/> CAREER PLANNING, MADE CLEAR</div><h1>Your ambition.<br/><em>A clear direction.</em></h1><p>Find a career that fits you, learn the skills that matter, and turn your next move into a plan.</p><div className="cp-hero-actions"><Link href="/dashboard" className="cp-btn">Explore career paths <Arrow diagonal/></Link><Link href="/about" className="cp-secondary">How it works <Arrow/></Link></div><div className="cp-hero-note"><span className="cp-mini-check">✓</span> Free to explore. Start at your own pace.</div></div>
+  <div className="cp-hero-visual" role="img" aria-label="Students collaborating on their future at a study table"><div className="cp-photo-overlay"><span>YOUR CAREER, YOUR PACE</span></div><div className="cp-float-card"><div className="cp-float-top"><span className="cp-float-icon"><span/></span><div><strong>Your learning journey</strong><small>Example roadmap</small></div></div><div className="cp-progress"><span style={{width:"50%"}}/></div><div className="cp-float-bottom"><span>2 of 4 milestones</span><strong>50%</strong></div></div></div>
+ </section>
+ <section className="cp-container cp-stat-strip"><div><strong>6</strong><span>Career pathways</span></div><div><strong>24</strong><span>Practical milestones</span></div><div><strong>One</strong><span>Personal learning workspace</span></div></section>
+ <section className="cp-container cp-section"><div className="cp-section-head"><div><span className="cp-eyebrow">FIND YOUR FOCUS</span><h2>Explore career paths.</h2></div><Link href="/dashboard" className="cp-secondary">View all roadmaps <Arrow/></Link></div><div className="cp-career-grid">{careers.slice(0,3).map(c=><Link key={c.id} href={"/dashboard?career="+c.id} className="cp-career-card"><div className="cp-card-top"><span className="cp-tag">{c.category}</span><Arrow diagonal/></div><h3>{c.title}</h3><p>{c.description}</p><div className="cp-tags">{c.skills.map(s=><span key={s}>{s}</span>)}</div><div className="cp-card-foot"><span>{c.duration}</span><span>4 milestones</span></div></Link>)}</div></section>
+ <section className="cp-method"><div className="cp-container cp-section"><div className="cp-section-head"><div><span className="cp-eyebrow">FROM INTEREST TO ACTION</span><h2>Make your next move count.</h2></div></div><div className="cp-three">{[{title:"Discover",desc:"Compare roles and pick a direction that matches your interests."},{title:"Learn",desc:"Follow a structured roadmap with skills, resources and hands-on projects."},{title:"Progress",desc:"Complete milestones and keep track of how far you’ve come."}].map((x,i)=><article key={x.title}><span className="cp-step-number">0{i+1}</span><h3>{x.title}</h3><p>{x.desc}</p></article>)}</div></div></section>
+ <section className="cp-container cp-cta"><div><h2>Start building your future.</h2><p>A little clarity today makes the next step easier.</p></div><Link className="cp-btn cp-btn-light" href="/dashboard">Find your roadmap <Arrow diagonal/></Link></section>
+ </>;
 }
