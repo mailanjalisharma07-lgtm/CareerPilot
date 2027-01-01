@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./editorial.css";
 import Navbar from "../components/careerpilot/Navbar";
 import Footer from "../components/careerpilot/Footer";
 
